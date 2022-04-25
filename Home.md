@@ -46,8 +46,8 @@ Across motherboard manufacturers:
 * **Biostar**: status unknown
 * **EVGA**: status unknown
 * **Gigabyte**: [various](https://www.reddit.com/r/gigabyte/comments/qy2h4o/gigabyte_z690_and_avx512/) [reports](https://forum.gigabyte.us/thread/13761/support-z690-aorus-elite-motherboard) [suggesting](https://www.win-raid.com/t9851f16-Intel-AlderLake-Rocketlake-AVX-Enable-Disable.html) it’s unavailable, however [this poster](https://hardforum.com/threads/b660-and-avx512.2017839/post-1045302660) claims support on B660 Aorus Master if BIOS is older than F7, whilst [this post](https://www.reddit.com/r/intel/comments/snxg6q/avx512_on_b660m/) has it on B660M DS3H using BIOS F4.  Unknown if this is just a microcode issue, or BIOS lacking the option.  [This thread](https://www.win-raid.com/t9851f16-Problem-Intel-AlderLake-Rocketlake-AVX-Enable-Disable.html) suggests that the BIOS may need modding, even if an earlier microcode is supplied.    Also note that the [original AnandTech article](https://www.anandtech.com/show/17047/the-intel-12th-gen-core-i912900k-review-hybrid-performance-brings-hybrid-complexity/2) claims support; my guess is that it worked better on older BIOSes.
+* **Maxsun**: status unknown
 * **MSI**: AVX-512 is supported on BIOS v1.1 or later Z690 boards.  BIOS v1.2 includes an [option to toggle the CPU microcode for AVX-512](https://www.guru3d.com/news-story/msi-reintroduces-support-for-avx-512-on-alder-lake-cpus.html), suggesting that future BIOS revisions may retain retain the feature.  [This video](https://www.youtube.com/watch?v=RquamPqwSQE&t=5m33s) shows a B660M Mortar with the option available, and [this post](https://www.reddit.com/r/intel/comments/s8xjsc/some_info_on_msi_pro_b660ma_ddr4_and_i512400f/) mentions it on Pro B660M-A, so it’s likely available across the B660 line.
-* **Soyo**: status unknown
 
 ### CPU Microcode
 
