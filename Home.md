@@ -1,0 +1,108 @@
+# Enabling AVX-512 on Alder Lake
+
+Intel‘s 12th Gen Core processor lineup (aka Alder Lake) does not officially support the [AVX-512 instruction set](https://en.wikipedia.org/wiki/AVX-512), however it may be possible to enable it as the P-cores are functionally capable of doing so.
+
+The feature was [initially rumoured](https://videocardz.com/newz/intel-hybrid-technology-big-and-small-cores-coming-to-alder-lake) to be present until Intel [declared otherwise](https://twitter.com/IanCutress/status/1428385827424542721).  Despite that, actual released chips [had the feature](https://www.anandtech.com/show/17047/the-intel-12th-gen-core-i912900k-review-hybrid-performance-brings-hybrid-complexity/2), which Intel [tried to rectify](https://www.pcgamer.com/intel-is-set-to-disable-avx-512-on-its-12th-gen-cpus/) via microcode updates, only to [be defied](https://www.guru3d.com/news-story/msi-reintroduces-support-for-avx-512-on-alder-lake-cpus.html) by motherboard manufacturers.  Finally, Intel decided to settle the matter by [fusing off the functionality](https://www.tomshardware.com/news/intel-nukes-alder-lake-avx-512-now-fuses-it-off-in-silicon) themselves (assuming their claim really is accurate).
+
+This means that if you‘re one of the few people hoping to have an Alder Lake setup with AVX-512, there are a few things to look out for, and information regarding the matter is scattered around the place, so this page aims to collate all that around to hopefully make the process easier.
+**If you have any new info available, please feel free to update this page.**
+
+You will need three things for AVX-512 functionality on Alder Lake:
+
+1. Older Alder Lake CPU without AVX-512 functionality fused off
+
+2. Compatible BIOS with compatible CPU microcode
+
+3. Disabling E-cores (if present) and enabling AVX-512 in BIOS
+
+## Compatible CPU
+
+Reports of Intel fusing off AVX-512 on Alder Lake were [first published](https://www.tomshardware.com/news/intel-nukes-alder-lake-avx-512-now-fuses-it-off-in-silicon) at the beginning of March 2022.  Despite it claiming non-K chips were affected at the time, I can confirm that -K chips are also affected.  This means that you‘ll need a CPU manufactured before the change was made.
+
+A rough guess on whether AVX-512 is available can be obtained by looking at the batch number.  This number is printed on the CPU box in the bottom-right corner of the info panel, or on the last line printed on the chip’s IHS.
+
+![12600K CPU box](https://user-images.githubusercontent.com/430322/165034105-8bf87f4f-9c5b-4f1d-b47e-76770edb9706.jpg) ![12600K CPU IHS](https://user-images.githubusercontent.com/430322/165034140-9f303fca-2ef7-4560-b71e-0352c25f5388.jpg)  
+<sup>(Pictured: Core i5 12600K CPU from batch X202J832, box and IHS shown)</sup>
+
+This number should start with a V or X, followed by three digits.  The first digit signifies the year (1 = 2021, 2 = 2022), whilst the next two indicate the week number.
+
+CPUs produced during 2022 week 2 (i.e. batch# starting with X202 or V202) appear to have AVX-512 functionality fused off.  There is [a report](https://www.reddit.com/r/intel/comments/thgyek/b660_mobos_with_avx512/i1oebo8/) of a batch 201 12900K chip with AVX-512, whilst [here’s a report](https://www.win-raid.com/t9851f16-Problem-Intel-AlderLake-Rocketlake-AVX-Enable-Disable-1.html#msg160800) of a last week 2021 (batch 152?) 12400F lacking support, whilst a batch 201 12700 has it.  It seems like chips *prior* to batch 150 seem to be guaranteed to support AVX-512, whilst some SKUs between 150 and 201 *might* as well.
+
+The first Alder Lake products were 12600K/KF, 12700K/KF and 12900K/KF desktop SKUs, so you‘re most likely going to find chips from older batches there.  Whilst [non-K desktop SKUs](https://wccftech.com/intel-alder-lake-core-i3-12100f-cpu-is-the-fastest-quad-core-ever-made-beats-ln2-overclocked-chips-at-stock-clocks-with-stock-cooler/) supporting AVX-512 exist, it‘s unlikely any 12900KS or later chip supports AVX-512.  Mobile Alder Lake is unknown, but I‘d expect it to not be present there either.
+Intel’s upcoming 13th gen core (Raptor Lake) is rumoured to still use Gracemont for E-cores, so one would expect AVX-512 to be fused off there.
+
+## Compatible BIOS
+
+In addition to the CPU, the motherboard’s BIOS also needs to support the feature.  This includes the BIOS, as well as the CPU microcode supplied by the BIOS.  Z690 was the first Alder Lake compatible chipset released, so has the highest likelihood of supporting the feature, though there’s been reports of B660 chipset motherboards having the feature.
+
+Across motherboard manufacturers:
+
+* **Asrock**: can’t find much info, but [this post](https://hardforum.com/threads/b660-and-avx512.2017839/post-1045306228) suggests support on Z690 Phantom Gaming with the right BIOS.  [This post](https://www.win-raid.com/t9851f16-Problem-Intel-AlderLake-Rocketlake-AVX-Enable-Disable.html) also suggests support on Asrock boards in general, whilst this [H610M-HDV manual](https://download.asrock.com/Manual/H610M-HDV.pdf) lists it as an option, further confirming the likelihood.
+* **ASUS**: there seems to be [many](https://pbs.twimg.com/media/FOj5nRaWUAIqoz9?format=jpg) [reports](https://www.overclock.net/cdn-cgi/image/format=auto,onerror=redirect,width=1920,height=1920,fit=scale-down/https://www.overclock.net/attachments/1646245757634-png.2550580/) of ASUS Z690 motherboards supporting AVX-512.  Microcode [may need to be patched](https://www.overclock.net/threads/12900k-patching-older-ucode-to-restore-avx512.1796070/) on newer BIOS.  [Suggestions of support on B660 exist](https://www.overclock.net/threads/12900k-patching-older-ucode-to-restore-avx512.1796070/post-28950016).
+* **Biostar**: status unknown
+* **EVGA**: status unknown
+* **Gigabyte**: [various](https://www.reddit.com/r/gigabyte/comments/qy2h4o/gigabyte_z690_and_avx512/) [reports](https://forum.gigabyte.us/thread/13761/support-z690-aorus-elite-motherboard) [suggesting](https://www.win-raid.com/t9851f16-Intel-AlderLake-Rocketlake-AVX-Enable-Disable.html) it’s unavailable, however [this poster](https://hardforum.com/threads/b660-and-avx512.2017839/post-1045302660) claims support on B660 Aorus Master if BIOS is older than F7.  Unknown if this is just a microcode issue, or BIOS lacking the option.  [This thread](https://www.win-raid.com/t9851f16-Problem-Intel-AlderLake-Rocketlake-AVX-Enable-Disable.html) suggests that the BIOS may need modding, even if an earlier microcode is supplied.    Also note that the [original AnandTech article](https://www.anandtech.com/show/17047/the-intel-12th-gen-core-i912900k-review-hybrid-performance-brings-hybrid-complexity/2) claims support; my guess is that it worked better on older BIOSes.
+* **MSI**: AVX-512 is supported on BIOS v1.1 or later Z690 boards.  BIOS v1.2 includes an [option to toggle the CPU microcode for AVX-512](https://www.guru3d.com/news-story/msi-reintroduces-support-for-avx-512-on-alder-lake-cpus.html), suggesting that future BIOS revisions may retain retain the feature.  Support on non-Z690 chipsets is unknown.
+* **Soyo**: status unknown
+
+### CPU Microcode
+
+AVX-512 support is present in microcode 0x16 and earlier, absent in 0x18 and later (0x17 is unknown). You‘ll need to make sure your BIOS is paired with the older microcode for the feature, or mod newer BIOSes with older microcode (unless it provides the option to switch it).
+
+BIOSes may display which microcode is being used.  You can also check it from the OS:
+
+* **Linux**: use the command `grep microcode /proc/cpuinfo`
+* **Windows**: tools like [HWiNFO](https://www.hwinfo.com/) can show the microcode  
+  ![HWiNFO system summary showing microcode revision](https://user-images.githubusercontent.com/430322/165034170-9f4121d0-f984-4761-83b6-39b52805154a.jpg)
+
+
+## BIOS Configuration
+
+If you have a compatible CPU and BIOS, all that‘s left to do is configure the BIOS correctly.  Generally the following needs to be set:
+
+1. Disable all E-cores (if present on your SKU)
+
+2. Enable AVX-512 (if not done automatically)
+
+If your CPU has E-cores (12600K/KF SKU or higher), these will need to be disabled to enable AVX-512, as the E-cores do not support the instruction set.  All BIOSes should provide functionality to do this.
+
+![Disabling E-cores in MSI BIOS](https://user-images.githubusercontent.com/430322/165034205-7f603044-ccf0-458e-a917-8e820cb53cd9.png)  
+<sup>(Pictured: MSI BIOS, advanced mode, under OC \> Advanced \> Per E-Core Control)</sup>
+
+After disabling E-cores, you may need to explicitly enable AVX-512 (if the ‘auto’ option doesn’t do it).
+
+![Enable AVX-512 option in MSI BIOS](https://user-images.githubusercontent.com/430322/165034238-a691238b-d796-433d-9191-bfb837f492ae.png)  
+<sup>(Pictured: MSI BIOS v1.1, advanced mode, under OC section)</sup>
+
+If you are using a motherboard with a selectable CPU microcode (like some MSI boards), you may also need to select the AVX-512 compatible microcode (again, if ‘auto’ doesn’t do it).
+
+![Selecting microcode in MSI BIOS](https://user-images.githubusercontent.com/430322/165034259-bfe44ffa-d564-40a8-b804-bf60bcb36020.png)  
+<sup>(Pictured: MSI BIOS v1.2, advanced mode, under OC \> Microcode Selection)</sup>
+
+## Confirming Success
+
+Under Linux, use the command `grep avx512 /proc/cpuinfo` - if you see a bunch of lines starting with `flags`, then it‘s enabled, whilst no output means it‘s disabled.
+
+Under Windows, tools like [HWiNFO](https://www.hwinfo.com/), [CPU-Z](https://www.cpuid.com/softwares/cpu-z.html) and [AIDA64](https://www.aida64.com/) can show the presence of the functionality.
+
+![CPU-Z showing AVX-512](https://www.slashcam.de/images/news/g600/Intel_AVX-16967_PIC1-600.jpg)
+
+# Downsides of Enabling AVX-512
+
+As AVX-512 isn‘t officially supported, it‘s possible that Alder Lake may have unexpected issues with AVX-512.  However I haven‘t seen any such reports so far, and I‘m doubtful that they‘ll ever arise.
+
+Hence, the only downsides I can think of with enabling AVX-512 are largely what‘s noted above:
+
+* Cannot have both AVX-512 and E-cores enabled at the same time
+* Cannot update motherboard BIOS without modding it with older microcode (not an issue if your BIOS supports microcode selection)
+* CPU microcode cannot be updated past 0x16, so if CPU bugs are found and patched in a later microcode, you won‘t get access to them
+* [This post](https://linustechtips.com/topic/1386059-maximus-z690-and-alder-lake-modern-cpus-require-modern-overclocking-solutions/?do=findComment&comment=15083987) seems to suggest that AVX-512 may limit overclocking potential
+
+There have been power usage/heat concerns with AVX-512 on earlier Intel processors, but there are also [reports that this is no longer an issue](https://www.youtube.com/watch?v=Qb7Wccozk9Y) on Alder Lake (unsure if this somehow differs with the overclocking scenario).
+
+# Further Info About AVX-512 on Alder Lake
+
+* [P-core instruction timings](http://users.atw.hu/instlatx64/GenuineIntel/GenuineIntel0090672_AlderLake_BC_AVX512_InstLatX64.txt)
+
+* [Enabling AVX-512 and E-cores simultaneously?](https://lkml.org/lkml/2021/12/2/1059)
+
