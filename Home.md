@@ -7,13 +7,17 @@ The feature was [initially rumoured](https://videocardz.com/newz/intel-hybrid-te
 This means that if you‘re one of the few people hoping to have an Alder Lake setup with AVX-512, there are a few things to look out for, and information regarding the matter is scattered around the place, so this page aims to collate all that around to hopefully make the process easier.
 **If you have any new info available, please feel free to update this page.**
 
+### Summary
+
 You will need three things for AVX-512 functionality on Alder Lake:
 
 1. Older Alder Lake CPU without AVX-512 functionality fused off
-
+    * Check the CPU’s batch# starts with V149 or X149, or a lower number.  Those starting with V150/X150 to V201/X201 *may* support it, whilst V202/X202 or a higher number don’t.
 2. Compatible BIOS with compatible CPU microcode
-
+    * MSI motherboards seem to have the best support (after a BIOS update).  Asrock is likely good, whilst ASUS/Gigabyte may require staying on an older BIOS version.  Unknown for other vendors.
 3. Disabling E-cores (if present) and enabling AVX-512 in BIOS
+
+The rest of the article contains more detailed info of the above.
 
 ## Compatible CPU
 
