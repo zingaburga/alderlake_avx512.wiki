@@ -117,3 +117,8 @@ There have been power usage/heat concerns with AVX-512 on earlier Intel processo
 
 * [Enabling AVX-512 and E-cores simultaneously?](https://lkml.org/lkml/2021/12/2/1059)
 
+New info Courtesy of Overclocker "Luumi"
+https://videocardz.com/newz/overclocker-explains-how-to-quickly-distinguish-intel-alder-lake-cpu-with-avx512-support
+https://www.youtube.com/watch?v=uTnbBJ82d2Q
+
+TLDW/R: Look for which intel logo is on the chip IHS. If it has the traditional oval Intel Logo, it has AVX512 support. If it has 2 Squares, it does not
