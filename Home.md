@@ -17,6 +17,8 @@ You will need three things for AVX-512 functionality on Alder Lake:
     * Asrock is likely good, whilst ASUS/Gigabyte/MSI may require staying on an older BIOS version.  Unknown for other vendors.
 3. Disabling E-cores (if present) and enabling AVX-512 in BIOS
 
+4. Alternative method: Check to see which version of the Intel logo is on the CPU's IHS. if the icon is an Oval, AVX512 is supported. Else if Square, the ports have been fused off.
+
 The rest of the article contains more detailed info of the above.
 
 ## Compatible CPU
