@@ -119,6 +119,8 @@ There have been power usage/heat concerns with AVX-512 on earlier Intel processo
 
 * [Enabling AVX-512 and E-cores simultaneously?](https://lkml.org/lkml/2021/12/2/1059)
 
+* [Information on AVX512-FP16] https://stackoverflow.com/questions/69651659/how-does-one-get-avx512-fp16-flag-support/71068755#71068755
+
 New info Courtesy of Overclocker "Luumi"
 https://videocardz.com/newz/overclocker-explains-how-to-quickly-distinguish-intel-alder-lake-cpu-with-avx512-support
 https://www.youtube.com/watch?v=uTnbBJ82d2Q
